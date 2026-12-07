@@ -1,0 +1,5 @@
+numpy
+pandas
+matplotlib
+tensorflow-cpu
+# opcional: torch

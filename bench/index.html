@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Benchmark: regresión lineal en WebGPU vs TensorFlow.js</title>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgpu@4.22.0/dist/tf-backend-webgpu.min.js"></script>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1.5rem; max-width: 1100px; }
+  label { margin-right: 1rem; }
+  input[type=text] { width: 16rem; }
+  pre { background: #f4f4f4; padding: .6rem; overflow: auto; max-height: 24rem; }
+  table { border-collapse: collapse; font-size: .85rem; }
+  td, th { border: 1px solid #ccc; padding: 2px 8px; text-align: right; }
+</style>
+</head>
+<body>
+<h1>Regresión lineal vectorizada: WebGPU vs TensorFlow.js</h1>
+<p>
+  <label>N <input id="ns" type="text" value="1000,10000,100000,1000000"></label>
+  <label>D <input id="ds" type="text" value="2,10,50,100"></label><br><br>
+  <label>Épocas <input id="epochs" type="number" value="100" style="width:5rem"></label>
+  <label>Repeticiones <input id="reps" type="number" value="5" style="width:4rem"></label>
+  <label>α <input id="alpha" type="number" value="0.1" step="0.01" style="width:5rem"></label>
+</p>
+<p>
+  <label><input type="checkbox" id="i-webgpu" checked> WebGPU (propio)</label>
+  <label><input type="checkbox" id="i-tfjs-webgpu" checked> TF.js WebGPU</label>
+  <label><input type="checkbox" id="i-tfjs-webgl" checked> TF.js WebGL</label>
+  <label><input type="checkbox" id="i-js-cpu"> JS CPU (float64, lento)</label>
+</p>
+<p>
+  <button id="run">Ejecutar</button>
+  <button id="csv" disabled>Descargar CSV</button>
+  <span id="status"></span>
+</p>
+<pre id="env"></pre>
+<div id="out"></div>
+<script type="module" src="./bench.js"></script>
+</body>
+</html>

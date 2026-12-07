@@ -1,0 +1,14 @@
+ref,d,n_equilibrio
+numpy-cpu,2,1000000
+numpy-cpu,10,1000000
+numpy-cpu,50,10000
+numpy-cpu,100,10000
+tf-cpu,2,1000
+tfjs-webgl,2,10000
+tfjs-webgl,10,10000
+tfjs-webgl,50,10000
+tfjs-webgl,100,1000
+tfjs-webgpu,2,10000
+tfjs-webgpu,10,100000
+tfjs-webgpu,50,100000
+tfjs-webgpu,100,100000
